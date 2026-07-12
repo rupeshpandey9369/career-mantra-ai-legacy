@@ -18,8 +18,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the working directory contents
 COPY --chown=user . $HOME/app
 
-# Expose the port Hugging Face uses
-EXPOSE 7860
+EXPOSE 10000
 
-# Command to run on start using eventlet for Flask-SocketIO compatibility
-CMD ["gunicorn", "--worker-class", "eventlet", "-w", "1", "-b", "0.0.0.0:7860", "app:application"]
+CMD ["sh", "-c", "gunicorn --worker-class eventlet -w 1 -b 0.0.0.0:$PORT app:application"]
